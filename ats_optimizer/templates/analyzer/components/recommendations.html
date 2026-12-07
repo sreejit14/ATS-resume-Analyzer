@@ -1,0 +1,22 @@
+<div class="card shadow-sm mb-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-lightbulb text-warning me-2"></i>Recommendations</h5>
+    </div>
+    <div class="card-body">
+        <p>{{ analysis.feedback }}</p>
+
+        {% if analysis.ats_score < 60 %}
+        <div class="alert alert-warning mb-0">
+            <strong>Priority:</strong> Add more relevant missing keywords and tailor your experience bullets.
+        </div>
+        {% elif analysis.ats_score < 80 %}
+        <div class="alert alert-info mb-0">
+            <strong>Suggestion:</strong> Fine-tune your resume with the highlighted missing keywords.
+        </div>
+        {% else %}
+        <div class="alert alert-success mb-0">
+            <strong>Excellent:</strong> Your resume is well-optimized for this role!
+        </div>
+        {% endif %}
+    </div>
+</div>

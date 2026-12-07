@@ -1,87 +1,81 @@
-// Upload page specific functionality
-document.addEventListener('DOMContentLoaded', function() {
+// Upload page drag-and-drop, safe file preview, and submit spinner
+document.addEventListener('DOMContentLoaded', function () {
     const fileInput = document.querySelector('input[type="file"]');
-    const uploadArea = document.querySelector('.upload-area');
-    const filePreview = document.querySelector('.file-upload-preview');
+    const uploadArea = document.getElementById('uploadArea');
+    const filePreview = document.getElementById('filePreview');
+    const fileNameEl = document.getElementById('fileName');
+    const fileSizeEl = document.getElementById('fileSize');
+    const fileTypeEl = document.getElementById('fileType');
+    const uploadIcon = document.getElementById('uploadIcon');
+    const uploadPrompt = document.getElementById('uploadPrompt');
     const submitBtn = document.querySelector('button[type="submit"]');
 
     if (!fileInput || !uploadArea) return;
 
-    // File upload handling
-    fileInput.addEventListener('change', handleFileSelect);
-    
-    // Drag and drop handling
-    uploadArea.addEventListener('dragover', handleDragOver);
-    uploadArea.addEventListener('dragleave', handleDragLeave);
-    uploadArea.addEventListener('drop', handleFileDrop);
-
-    function handleFileSelect(e) {
-        const file = e.target.files;
-        if (file) {
-            updateUploadArea(file);
-            showFilePreview(file);
+    fileInput.addEventListener('change', function (event) {
+        const selectedFile = event.target.files && event.target.files[0];
+        if (selectedFile) {
+            updateUploadState(selectedFile);
         }
-    }
+    });
 
-    function handleDragOver(e) {
-        e.preventDefault();
+    uploadArea.addEventListener('dragover', function (event) {
+        event.preventDefault();
         uploadArea.classList.add('dragover');
-    }
+    });
 
-    function handleDragLeave(e) {
-        e.preventDefault();
+    uploadArea.addEventListener('dragleave', function (event) {
+        event.preventDefault();
         uploadArea.classList.remove('dragover');
-    }
+    });
 
-    function handleFileDrop(e) {
-        e.preventDefault();
+    uploadArea.addEventListener('drop', function (event) {
+        event.preventDefault();
         uploadArea.classList.remove('dragover');
-        
-        const files = e.dataTransfer.files;
-        if (files.length > 0) {
+
+        const files = event.dataTransfer && event.dataTransfer.files;
+        if (files && files.length > 0) {
             fileInput.files = files;
-            updateUploadArea(files);
-            showFilePreview(files);
+            updateUploadState(files[0]);
         }
-    }
+    });
 
-    function updateUploadArea(file) {
-        const icon = uploadArea.querySelector('i');
-        const text = uploadArea.querySelector('p');
-        
-        if (icon) icon.className = 'bi bi-check-circle display-4 text-success mb-3';
-        if (text) text.innerHTML = `<strong>${file.name}</strong><br><small class="text-muted">${formatFileSize(file.size)}</small>`;
-        
-        uploadArea.style.borderColor = '#28a745';
-        uploadArea.style.backgroundColor = '#121820';
-    }
-
-    function showFilePreview(file) {
+    function updateUploadState(file) {
+        uploadArea.classList.add('has-file');
+        if (uploadIcon) {
+            uploadIcon.className = 'bi bi-check-circle display-4 text-success mb-3';
+        }
+        if (uploadPrompt) {
+            uploadPrompt.textContent = `${file.name} (${formatFileSize(file.size)})`;
+        }
         if (filePreview) {
-            const fileName = filePreview.querySelector('.file-name');
-            const fileSize = filePreview.querySelector('.file-size');
-            
-            if (fileName) fileName.textContent = file.name;
-            if (fileSize) fileSize.textContent = formatFileSize(file.size);
-            
-            filePreview.classList.add('show');
+            if (fileNameEl) fileNameEl.textContent = file.name;
+            if (fileSizeEl) fileSizeEl.textContent = formatFileSize(file.size);
+            if (fileTypeEl) fileTypeEl.textContent = file.type || getExtensionLabel(file.name);
+            filePreview.style.display = 'block';
         }
+    }
+
+    function getExtensionLabel(name) {
+        const parts = name.split('.');
+        return parts.length > 1 ? parts.pop().toUpperCase() : 'File';
     }
 
     function formatFileSize(bytes) {
-        if (bytes === 0) return '0 Bytes';
+        if (!bytes) return '0 Bytes';
         const k = 1024;
         const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        const index = Math.floor(Math.log(bytes) / Math.log(k));
+        return `${parseFloat((bytes / Math.pow(k, index)).toFixed(2))} ${sizes[index]}`;
     }
 
-    // Form submission with loading state
     if (submitBtn) {
         const form = submitBtn.closest('form');
-        form.addEventListener('submit', function() {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span class="loading-spinner me-2"></span>Processing...';
-        });
+        if (form) {
+            form.addEventListener('submit', function () {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="loading-spinner me-2" aria-hidden="true"></span>Analyzing...';
+            });
+        }
     }
 });

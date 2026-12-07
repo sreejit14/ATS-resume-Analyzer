@@ -1,0 +1,37 @@
+<section class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-file-earmark-check display-6 text-info mb-2"></i>
+                <h3 class="fw-bold mb-1">
+                    {% if user.is_authenticated %}{{ total_analyses|default:0 }}{% else %}Private{% endif %}
+                </h3>
+                <p class="text-muted mb-0">
+                    {% if user.is_authenticated %}Your Resumes Analyzed{% else %}Profile-Scoped History{% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-speedometer2 display-6 text-success mb-2"></i>
+                <h3 class="fw-bold mb-1">
+                    {% if user.is_authenticated %}{{ avg_ats_score|default:"0.0" }}%{% else %}0–100%{% endif %}
+                </h3>
+                <p class="text-muted mb-0">
+                    {% if user.is_authenticated %}Your Average ATS Score{% else %}ATS Compatibility Score{% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-filetype-pdf display-6 text-warning mb-2"></i>
+                <h3 class="fw-bold mb-1">PDF, DOCX, TXT</h3>
+                <p class="text-muted mb-0">Supported Resume Formats</p>
+            </div>
+        </div>
+    </div>
+</section>

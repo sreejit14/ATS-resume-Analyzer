@@ -1,0 +1,41 @@
+<div class="form-section">
+    <h5><i class="bi bi-briefcase me-2"></i>Job Information</h5>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label" for="{{ form.job_title.id_for_label }}">Job Title *</label>
+            {{ form.job_title }}
+            {% if form.job_title.errors %}
+                <div class="invalid-feedback">{{ form.job_title.errors.0 }}</div>
+            {% endif %}
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label" for="{{ form.company_name.id_for_label }}">Company *</label>
+            {{ form.company_name }}
+            {% if form.company_name.errors %}
+                <div class="invalid-feedback">{{ form.company_name.errors.0 }}</div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label" for="{{ form.location.id_for_label }}">Location</label>
+            {{ form.location }}
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label" for="{{ form.experience_level.id_for_label }}">Experience</label>
+            {{ form.experience_level }}
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label" for="{{ form.job_type.id_for_label }}">Job Type</label>
+            {{ form.job_type }}
+        </div>
+    </div>
+    <div class="mb-0">
+        <label class="form-label" for="{{ form.job_description.id_for_label }}">Job Description *</label>
+        {{ form.job_description }}
+        {% if form.job_description.errors %}
+            <div class="invalid-feedback">{{ form.job_description.errors.0 }}</div>
+        {% endif %}
+        <div class="form-text">Minimum 50 characters required.</div>
+    </div>
+</div>

@@ -1,88 +1,82 @@
-// Results page specific functionality
-document.addEventListener('DOMContentLoaded', function() {
-    // Animate progress bars
-    const progressBars = document.querySelectorAll('.progress-bar');
-    progressBars.forEach(bar => {
-        const width = bar.style.width;
+// Results page score animation and click-to-copy keyword tags
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.progress-bar').forEach(function (bar) {
+        const targetWidth = bar.dataset.width ? `${bar.dataset.width}%` : bar.style.width;
         bar.style.width = '0%';
-        setTimeout(() => {
-            bar.style.width = width;
-        }, 500);
+        setTimeout(function () {
+            bar.style.width = targetWidth;
+        }, 150);
     });
 
-    // Animate score numbers
-    const scoreElements = document.querySelectorAll('[data-score]');
-    scoreElements.forEach(element => {
+    document.querySelectorAll('[data-score]').forEach(function (element) {
         const targetScore = parseFloat(element.dataset.score);
-        animateNumber(element, 0, targetScore, 2000);
+        if (!Number.isNaN(targetScore)) {
+            animateNumber(element, 0, targetScore, 900);
+        }
     });
 
     function animateNumber(element, start, end, duration) {
         const startTime = performance.now();
-        
+
         function update(currentTime) {
             const elapsed = currentTime - startTime;
             const progress = Math.min(elapsed / duration, 1);
-            
-            const current = start + (end - start) * easeOutQuart(progress);
-            element.textContent = current.toFixed(1) + '%';
-            
+            const current = start + (end - start) * (1 - Math.pow(1 - progress, 4));
+            element.textContent = `${current.toFixed(1)}%`;
+
             if (progress < 1) {
                 requestAnimationFrame(update);
             }
         }
-        
+
         requestAnimationFrame(update);
     }
 
-    function easeOutQuart(t) {
-        return 1 - (--t) * t * t * t;
-    }
-
-    // Copy keyword functionality
-    const keywordTags = document.querySelectorAll('.keyword-tag');
-    keywordTags.forEach(tag => {
+    document.querySelectorAll('.keyword-tag').forEach(function (tag) {
         tag.style.cursor = 'pointer';
         tag.title = 'Click to copy';
-        
-        tag.addEventListener('click', function() {
+
+        tag.addEventListener('click', function () {
             const text = this.textContent.trim();
-            navigator.clipboard.writeText(text).then(() => {
-                showToast(`Copied "${text}" to clipboard`);
-            });
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () {
+                    showToast(`Copied "${text}" to clipboard`);
+                }).catch(function () {
+                    showToast(`Selected "${text}"`);
+                });
+            }
         });
     });
 
     function showToast(message) {
-        // Create and show a temporary toast message
         const toast = document.createElement('div');
-        toast.className = 'toast-message';
         toast.textContent = message;
-        toast.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: #28a745;
-            color: white;
-            padding: 0.75rem 1rem;
-            border-radius: 0.5rem;
-            z-index: 9999;
-            opacity: 0;
-            transform: translateY(-20px);
-            transition: all 0.3s ease;
-        `;
-        
+        toast.style.cssText = [
+            'position: fixed',
+            'top: 20px',
+            'right: 20px',
+            'background: #28a745',
+            'color: #ffffff',
+            'padding: 0.75rem 1rem',
+            'border-radius: 0.5rem',
+            'z-index: 9999',
+            'opacity: 0',
+            'transform: translateY(-12px)',
+            'transition: all 0.25s ease',
+        ].join(';');
+
         document.body.appendChild(toast);
-        
-        setTimeout(() => {
+        requestAnimationFrame(function () {
             toast.style.opacity = '1';
             toast.style.transform = 'translateY(0)';
-        }, 100);
-        
-        setTimeout(() => {
+        });
+
+        setTimeout(function () {
             toast.style.opacity = '0';
-            toast.style.transform = 'translateY(-20px)';
-            setTimeout(() => toast.remove(), 300);
-        }, 3000);
+            toast.style.transform = 'translateY(-12px)';
+            setTimeout(function () {
+                toast.remove();
+            }, 250);
+        }, 2500);
     }
 });

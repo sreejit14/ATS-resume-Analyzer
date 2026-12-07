@@ -1,0 +1,29 @@
+{% if analyses.has_other_pages %}
+<nav aria-label="Analysis history pagination" class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if analyses.has_previous %}
+        <li class="page-item">
+            <a class="page-link bg-dark text-light border-secondary"
+               href="?page={{ analyses.previous_page_number }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}{% if score_filter %}&score={{ score_filter|urlencode }}{% endif %}">
+                Previous
+            </a>
+        </li>
+        {% endif %}
+
+        <li class="page-item disabled">
+            <span class="page-link bg-secondary text-light border-secondary">
+                Page {{ analyses.number }} of {{ analyses.paginator.num_pages }}
+            </span>
+        </li>
+
+        {% if analyses.has_next %}
+        <li class="page-item">
+            <a class="page-link bg-dark text-light border-secondary"
+               href="?page={{ analyses.next_page_number }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}{% if score_filter %}&score={{ score_filter|urlencode }}{% endif %}">
+                Next
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}

@@ -1,0 +1,42 @@
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-check-circle text-success me-2"></i>Matching Keywords</h5>
+                <span class="badge bg-success">{{ matching_count }}</span>
+            </div>
+            <div class="card-body">
+                {% if analysis.matching_keywords %}
+                    <p class="small text-muted mb-2">Click any keyword to copy it.</p>
+                    <div>
+                        {% for keyword in analysis.matching_keywords %}
+                            <span class="keyword-tag keyword-match">{{ keyword }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No matching keywords found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-exclamation-circle text-danger me-2"></i>Missing Keywords</h5>
+                <span class="badge bg-danger">{{ missing_count }}</span>
+            </div>
+            <div class="card-body">
+                {% if analysis.missing_keywords %}
+                    <p class="small text-muted mb-2">Click any missing keyword to copy it.</p>
+                    <div>
+                        {% for keyword in analysis.missing_keywords %}
+                            <span class="keyword-tag keyword-missing">{{ keyword }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-success mb-0">Great job — no missing keywords detected!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

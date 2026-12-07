@@ -1,31 +1,29 @@
 // Base JavaScript functionality
-document.addEventListener('DOMContentLoaded', function() {
-    // Auto-hide alerts after 5 seconds
-    const alerts = document.querySelectorAll('.alert:not(.alert-permanent)');
-    alerts.forEach(alert => {
-        setTimeout(() => {
-            const bsAlert = new bootstrap.Alert(alert);
-            bsAlert.close();
-        }, 5000);
-    });
+document.addEventListener('DOMContentLoaded', function () {
+    // Auto-hide alerts after 5 seconds when Bootstrap JS is loaded
+    if (typeof bootstrap !== 'undefined') {
+        document.querySelectorAll('.alert:not(.alert-permanent)').forEach(function (alertEl) {
+            setTimeout(function () {
+                const instance = bootstrap.Alert.getOrCreateInstance(alertEl);
+                instance.close();
+            }, 5000);
+        });
 
-    // Smooth scrolling for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (tooltipEl) {
+            new bootstrap.Tooltip(tooltipEl);
+        });
+    }
+
+    // Smooth scrolling for in-page anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (event) {
+            const href = this.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
             if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
+                event.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         });
-    });
-
-    // Initialize tooltips
-    const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
-    tooltips.forEach(tooltip => {
-        new bootstrap.Tooltip(tooltip);
     });
 });

@@ -1,0 +1,19 @@
+/* Theme design tokens */
+:root {
+    --primary-color: #121820;
+    --secondary-color: #1e2832;
+    --accent-color: #4f8ff7;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --info-color: #17a2b8;
+    --light-gray: #1c2227;
+    --dark-gray: #0f1419;
+    --text-primary: #ffffff;
+    --text-secondary: #b8c5d1;
+    --text-muted: #8a9ba8;
+    --border-color: #2d3748;
+    --border-radius: 0.5rem;
+    --box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
+    --box-shadow-lg: 0 0.5rem 1rem rgba(0, 0, 0, 0.4);
+}

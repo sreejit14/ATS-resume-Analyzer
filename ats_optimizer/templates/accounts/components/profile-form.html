@@ -1,0 +1,38 @@
+<div class="card shadow-sm mb-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-person-gear me-2"></i>Profile Details</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="{{ user_form.first_name.id_for_label }}">First Name</label>
+                    {{ user_form.first_name }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="{{ user_form.last_name.id_for_label }}">Last Name</label>
+                    {{ user_form.last_name }}
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="{{ user_form.email.id_for_label }}">Email</label>
+                {{ user_form.email }}
+                {% if user_form.email.errors %}
+                    <div class="invalid-feedback d-block">{{ user_form.email.errors.0 }}</div>
+                {% endif %}
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="{{ profile_form.target_role.id_for_label }}">Target Role</label>
+                {{ profile_form.target_role }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="{{ profile_form.bio.id_for_label }}">Career Summary</label>
+                {{ profile_form.bio }}
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save me-1"></i>Save Profile
+            </button>
+        </form>
+    </div>
+</div>

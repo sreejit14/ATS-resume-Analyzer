@@ -1,31 +1,42 @@
 <div class="card shadow-sm">
     <div class="table-responsive">
-        <table class="table table-hover mb-0">
-            <thead class="table-light">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
                 <tr>
                     <th>Job Details</th>
+                    <th>Candidate</th>
                     <th class="text-center">ATS Score</th>
                     <th>Date</th>
-                    <th>Actions</th>
+                    <th class="text-end">Actions</th>
                 </tr>
             </thead>
             <tbody>
                 {% for analysis in analyses %}
                 <tr>
                     <td>
-                        <strong class="text-primary">{{ analysis.job_posting.title }}</strong><br>
+                        <strong class="text-info">{{ analysis.job_posting.title }}</strong><br>
                         <small class="text-muted">{{ analysis.job_posting.company }}</small>
                     </td>
+                    <td>{{ analysis.applicant_name|default:"—" }}</td>
                     <td class="text-center">
-                        <span class="badge {% if analysis.ats_score >= 80 %}bg-success{% elif analysis.ats_score >= 60 %}bg-warning{% else %}bg-danger{% endif %}">
+                        <span class="badge {% if analysis.ats_score >= 80 %}bg-success{% elif analysis.ats_score >= 60 %}bg-warning text-dark{% else %}bg-danger{% endif %}">
                             {{ analysis.ats_score|floatformat:1 }}%
                         </span>
                     </td>
                     <td>{{ analysis.created_at|date:"M d, Y" }}</td>
-                    <td>
-                        <a href="{% url 'analyzer:results_detail' analysis.id %}" class="btn btn-sm btn-outline-primary">
-                            <i class="bi bi-eye"></i>
-                        </a>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-2">
+                            <a href="{% url 'analyzer:results_detail' analysis.id %}" class="btn btn-sm btn-outline-info">
+                                <i class="bi bi-eye me-1"></i>View
+                            </a>
+                            <form method="post" action="{% url 'analyzer:delete_analysis' analysis.id %}"
+                                  onsubmit="return confirm('Delete this resume analysis?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete analysis">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
                 {% endfor %}

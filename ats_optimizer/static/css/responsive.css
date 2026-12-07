@@ -1,13 +1,11 @@
-/* Responsive design adjustments */
-
-/* Mobile styles */
+/* Responsive and print styles */
 @media (max-width: 576px) {
     .upload-area {
-        padding: 1.5rem;
+        padding: 1.25rem;
     }
 
     .hero-section {
-        padding: 2rem 0;
+        padding: 2rem 1rem;
     }
 
     .hero-section .display-4 {
@@ -20,50 +18,51 @@
         margin: 0.125rem;
     }
 
-    .card-body, .form-section {
+    .card-body,
+    .form-section {
         padding: 1rem;
     }
 }
 
-/* Tablet styles */
 @media (min-width: 577px) and (max-width: 768px) {
     .hero-section .display-4 {
         font-size: 2.5rem;
     }
 }
 
-/* Desktop styles */
 @media (min-width: 1200px) {
     .container {
         max-width: 1140px;
     }
 }
 
-/* Print styles (inverted for printing on white paper) */
 @media print {
     body {
         background: #ffffff !important;
         color: #000000 !important;
     }
-    
-    .navbar, .footer, .btn {
-        display: none;
+
+    .navbar,
+    footer,
+    .btn {
+        display: none !important;
     }
 
-    .card {
-        box-shadow: none;
-        border: 1px solid #ddd;
+    .card,
+    .results-header,
+    .form-section {
+        box-shadow: none !important;
+        border: 1px solid #dddddd !important;
         background-color: #ffffff !important;
         color: #000000 !important;
     }
 
-    .form-control, .form-select {
+    .form-control,
+    .form-select,
+    .form-label,
+    .form-section h5 {
         background-color: #ffffff !important;
-        color: var(--text-primary) !important;
-        border-color: #ddd !important;
-    }
-
-    .form-label, .form-section h5 {
         color: #000000 !important;
+        border-color: #dddddd !important;
     }
 }

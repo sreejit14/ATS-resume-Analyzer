@@ -1,0 +1,1 @@
+web: gunicorn ats_optimizer.wsgi:application --workers 1 --threads 2 --max-requests 200 --max-requests-jitter 20 --timeout 120

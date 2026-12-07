@@ -1,6 +1,26 @@
-<section class="hero-section text-center mb-5 p-5 bg-primary text-white rounded">
-    <h1 class="display-4 fw-bold mb-4">Resume Analyzer</h1>
-    <a href="{% url 'analyzer:upload' %}" class="btn btn-light btn-lg">
-        <i class="bi bi-upload me-2"></i>
-    </a>
+<section class="hero-section text-center mb-5 rounded">
+    <div class="mx-auto" style="max-width: 720px;">
+        <h1 class="display-4 fw-bold mb-3">Optimize Your Resume for ATS</h1>
+        <p class="lead text-secondary mb-4">
+            Compare your resume against any job description with instant keyword gap detection,
+            TF-IDF similarity scoring, and actionable recommendations.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            {% if user.is_authenticated %}
+            <a href="{% url 'analyzer:upload' %}" class="btn btn-primary btn-lg">
+                <i class="bi bi-upload me-2"></i>Analyze Resume
+            </a>
+            <a href="{% url 'analyzer:history' %}" class="btn btn-outline-light btn-lg">
+                <i class="bi bi-clock-history me-2"></i>View History
+            </a>
+            {% else %}
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg">
+                <i class="bi bi-person-plus me-2"></i>Create Profile &amp; Start
+            </a>
+            <a href="{% url 'accounts:login' %}" class="btn btn-outline-light btn-lg">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+            </a>
+            {% endif %}
+        </div>
+    </div>
 </section>

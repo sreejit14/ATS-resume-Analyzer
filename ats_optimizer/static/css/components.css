@@ -1,6 +1,5 @@
 /* Component-specific styles */
 
-/* Score indicators */
 .score-excellent {
     color: var(--success-color);
     font-weight: 600;
@@ -20,20 +19,25 @@
 .upload-area {
     border: 2px dashed var(--border-color);
     border-radius: var(--border-radius);
-    padding: 2.5rem;
+    padding: 2rem;
     text-align: center;
     background-color: var(--primary-color);
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
 }
 
 .upload-area:hover {
-    border-color: var(--text-primary);
+    border-color: var(--accent-color);
     background-color: var(--secondary-color);
 }
 
 .upload-area.dragover {
-    border-color: var(--success-color);
+    border-color: var(--info-color);
     background-color: var(--secondary-color);
+}
+
+.upload-area.has-file {
+    border-color: var(--success-color);
+    background-color: var(--primary-color);
 }
 
 /* Keyword tags */
@@ -44,16 +48,23 @@
     border-radius: 1.5rem;
     font-size: 0.875rem;
     font-weight: 500;
+    transition: transform 0.15s ease;
+}
+
+.keyword-tag:hover {
+    transform: translateY(-1px);
 }
 
 .keyword-match {
-    background-color: var(--success-color);
-    color: var(--text-primary);
+    background-color: rgba(40, 167, 69, 0.2);
+    border: 1px solid var(--success-color);
+    color: #9be7ad;
 }
 
 .keyword-missing {
-    background-color: var(--danger-color);
-    color: var(--text-primary);
+    background-color: rgba(220, 53, 69, 0.2);
+    border: 1px solid var(--danger-color);
+    color: #f7a6ae;
 }
 
 /* Progress bars */
@@ -68,30 +79,46 @@
     transition: width 1s ease-in-out;
 }
 
-/* Hero section */
+/* Hero & feature cards */
 .hero-section {
     background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    border: 1px solid var(--border-color);
     color: var(--text-primary);
-    padding: 4rem 0;
+    padding: 3.5rem 2rem;
 }
 
-/* Feature cards */
+.feature-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
 .feature-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+    transform: translateY(-4px);
+    box-shadow: var(--box-shadow-lg);
 }
 
-/* Results page */
+/* Results header */
 .results-header {
     background: var(--secondary-color);
+    border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
-    padding: 2rem;
-    margin-bottom: 2rem;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
 }
 
 /* Loading spinner */
 .loading-spinner {
-    border: 3px solid rgba(255,255,255,.3);
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35);
     border-top-color: var(--text-primary);
-    animation: spin 1s ease-in-out infinite;
+    vertical-align: -0.15em;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
 }

@@ -1,22 +1,4 @@
-/* Base styles for dark theme */
-:root {
-    --primary-color: #121820;
-    --secondary-color: #1e2832;
-    --success-color: #28a745;
-    --warning-color: #ffc107;
-    --danger-color: #dc3545;
-    --info-color: #17a2b8;
-    --light-gray: #1c2227;
-    --dark-gray: #0f1419;
-    --text-primary: #ffffff;
-    --text-secondary: #b8c5d1;
-    --text-muted: #8a9ba8;
-    --border-color: #2d3748;
-    --border-radius: 0.5rem;
-    --box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
-    --box-shadow-lg: 0 0.5rem 1rem rgba(0, 0, 0, 0.4);
-}
-
+/* Base layout and dark-theme defaults */
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.6;
@@ -24,6 +6,8 @@ body {
     background-color: var(--primary-color);
     background-image: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-gray) 100%);
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Navigation */
@@ -35,13 +19,13 @@ body {
 
 .navbar-brand {
     font-weight: 600;
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     color: var(--text-primary) !important;
 }
 
 /* Main content */
 main {
-    min-height: calc(100vh - 140px);
+    flex: 1 0 auto;
     padding: 2rem 0;
 }
 
@@ -64,35 +48,31 @@ main {
 .btn {
     border-radius: var(--border-radius);
     font-weight: 500;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
 }
 
-
 /* Form controls */
-.form-control, .form-select {
+.form-control,
+.form-select {
     background-color: var(--primary-color);
     color: var(--text-primary);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
 }
 
-.form-control:focus, .form-select:focus {
+.form-control:focus,
+.form-select:focus {
     background-color: var(--secondary-color);
     color: var(--text-primary);
-    border-color: var(--text-primary);
-    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.1);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.2rem rgba(79, 143, 247, 0.2);
 }
 
 .form-control::placeholder,
 textarea::placeholder {
     color: var(--text-muted) !important;
-    opacity: 0.8 !important;
-}
-
-
-.form-select {
-    color: var(--text-muted);
+    opacity: 0.85 !important;
 }
 
 .form-select option {
@@ -100,14 +80,35 @@ textarea::placeholder {
     background-color: var(--secondary-color);
 }
 
+/* Dark-theme table overrides */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.04);
+    --bs-table-hover-color: var(--text-primary);
+    --bs-table-border-color: var(--border-color);
+}
+
 /* Text & links */
 .text-muted {
     color: var(--text-muted) !important;
 }
 
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+.form-text {
+    color: var(--text-muted) !important;
+}
+
 a {
-    color: var(--text-primary);
+    color: var(--accent-color);
     text-decoration: none;
+}
+
+a:hover {
+    color: var(--text-primary);
 }
 
 /* Footer */
